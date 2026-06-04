@@ -1,0 +1,27 @@
+contribution_metrics:
+  outputs:
+    dev:
+      type: postgres  # Change this to your database type (snowflake, bigquery, redshift, etc.)
+      host: localhost  # Update with your database host
+      user: "{{ env_var('DBT_USER') }}"
+      password: "{{ env_var('DBT_PASSWORD') }}"
+      port: 5432  # Update with your database port
+      dbname: "{{ env_var('DBT_DATABASE') }}"
+      schema: contribution_metrics_dev
+      threads: 4
+      keepalives_idle: 0
+      search_path: public
+    
+    prod:
+      type: postgres  # Change this to your database type
+      host: "{{ env_var('DBT_PROD_HOST') }}"
+      user: "{{ env_var('DBT_PROD_USER') }}"
+      password: "{{ env_var('DBT_PROD_PASSWORD') }}"
+      port: "{{ env_var('DBT_PROD_PORT') | as_number }}"
+      dbname: "{{ env_var('DBT_PROD_DATABASE') }}"
+      schema: contribution_metrics_prod
+      threads: 8
+      keepalives_idle: 0
+      search_path: public
+
+  target: dev
